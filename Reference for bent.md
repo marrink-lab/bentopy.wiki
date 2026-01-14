@@ -5,6 +5,15 @@ options.
 > This is the first draft of this document. It may contain some mistakes and
 > inconsistencies. Please report them!
 
+If you are interested in seeing an [annotated example `bent` file][example],
+you can create it using:
+
+```shell
+bentopy-init example -o example.bent
+```
+
+[example]: https://github.com/marrink-lab/bentopy/blob/main/src/init/example.bent
+
 First, the different sections in `bent` files are discussed. Next, the syntax
 for expressions is defined. Finally, basic types that are not defined elsewhere
 are defined.
