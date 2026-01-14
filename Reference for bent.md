@@ -372,6 +372,9 @@ compartments at different concentrations. When exported using _render_, the
 resulting structure file by default lists the residue name of the placements of
 that segment as the tag name.
 
+A tag may be truncated when written to a structure file. For example, residue
+names in `gro` can be at most 5 characters wide.
+
 ### Quantity
 
 A _quantity_ is either desired copy number (`<integer>`) or a molar concentration (`<number><molar-unit>`). The _molar unit_ can be one of
@@ -426,6 +429,21 @@ Stated more formally and with concrete syntax, an `<expr>` is one of
 - `<expr> or <expr>` (union),
 - `<expr> and <expr>` (intersection), or
 - `(<expr>)` (group).
+
+# Whitespace
+
+The `bent` parser can handle almost any whitespace between different keywords
+and values. This makes it possible to format files in a manner that best fits a
+particular case. For example, very long _segment_ lines can be formatted as
+follows.
+
+```ini
+3lyz
+    :lyz
+    10mM
+    from "long/structures/path/3lyz.pdb"
+    in a, number, of, compartments
+```
 
 # Types
 
