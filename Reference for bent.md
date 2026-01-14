@@ -254,7 +254,7 @@ previously defined masks.
 
 #### All
 
-Define a compartment that spans the entire box.
+Define a compartment that contains the entire box.
 
 ```
 <id> is all
