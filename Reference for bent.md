@@ -170,6 +170,22 @@ as `#include` directives.
 Take care to match the names of the structures in the included `itp` files to
 the name of the relevant _segment_.
 
+### Wildcards
+
+We intend to support globbing for include paths. When writing the topology
+file, `bentopy-render` will expand the wildcards before writing the `#include`
+directives.
+
+This allows you to easily import a number of `itp` files with one line.
+
+```ini
+[ includes ]
+"topology/proteins/*.itp"
+```
+
+> [!WARNING]
+> At the time of writing, this is still an unsupported feature.
+
 ## Constraints
 
 Optionally describe non-compartment constraints, such as rotational freedom for
