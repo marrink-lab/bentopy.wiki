@@ -348,9 +348,9 @@ Define a list of structures to place.
 ```ini
 [ segments ] # At least one segment must be defined.
 # Without a tag.
-<name> <quantity> from <path> in <compartment-id>+ satisfies <rule>+
+<name> <quantity> from <path> in <compartment-ids> satisfies <rules>
 # With a tag.
-<name>:<tag> <quantity> from <path> in <compartment-id>+ satisfies <rule>+
+<name>:<tag> <quantity> from <path> in <compartment-ids> satisfies <rules>
 ```
 
 ### Name
@@ -396,6 +396,18 @@ the final model coordinates using `bentopy-render`, the root path from which
 the segment _paths_ are resolved can be set using `--root`.
 
 Currently, `gro` and `pdb` files are supported.
+
+### Compartments
+
+The _compartments ids_ are provided as a comma-separated list.
+
+When multiple compartments are listed, the segment may be placed in their
+union. That is, the compartments are combined to form a possibly larger
+compartment.
+
+### Constraints
+
+The _constraint ids_ are provided as a comma-separated list.
 
 # Expressions
 
