@@ -455,6 +455,17 @@ The `not` operator has the strongest binding power, followed by `and` and `or`.
 You can use parentheses to group expressions to strictly set their evaluation
 order.
 
+# Comments
+
+Comments start with a `#` or `;` symbol and span until the next newline. A
+comment can be placed anywhere and will be stripped out when the document is
+parsed.
+
+```
+# A comment.
+; Also a comment.
+```
+
 # Whitespace
 
 The `bent` parser can handle almost any whitespace between different keywords
