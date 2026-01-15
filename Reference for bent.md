@@ -22,7 +22,7 @@ All distances in _bentopy_ are given in nanometers.
 
 # Sections
 
-There is no required order for segments, but many `bent` files start with the
+There is no required order for _sections_, but many `bent` files start with the
 _general_ section, followed by the _space_, _includes_, _constraints_,
 _compartments_, and finally the _segments_ section.
 
@@ -51,7 +51,7 @@ If set, packing a system from the same input configuration will result in the
 same placements (the same final structure).
 
 It is _recommended_ users set a seed unless random variation across invocations
-of `bentopy-pack` are desirable, such as when multiple replicates of a model
+of `bentopy-pack` is desirable, such as when multiple replicates of a model
 are built.
 
 > Note that _bentopy_ currently makes no guarantees about the consistency of
@@ -76,8 +76,10 @@ lowering the `bead-radius`, you risk clashes if the radius is set such that the
 distance between structures can go below the clashing radius for their
 particles.
 
-Depending on your forcefield, it may be smart to change this value to an
-appropriate distance.
+Note that this `bead-radius` concept is analogous to the Lennard-Jones σ or Van
+der Waals radius of a particle. Depending on your forcefield, it may be smart
+to change this value to an appropriate distance that is not overly conservative
+while still guaranteeing sufficient distance.
 
 The default value is 0.20 nm.
 
@@ -101,7 +103,7 @@ be made to place it.
 Setting a higher value will result in more attempts, which can help improve the
 total number of segments packed in very dense systems.
 
-The maximum number of attempts (`max-tries-mult`) is divided by
+The maximum number of attempts (`max-tries-mult` × _copy number_) is divided by
 `max-tries-rot-div` to determine the number of unsuccessful attempts that are
 allowed for a given rotation. After this number of unsuccessful tries, the next
 random rotation will be tried.
@@ -164,8 +166,8 @@ Optionally include the listed topology paths into the final topology file.
 ```
 
 For example, when building systems that will be simulated using Gromacs, the
-final `top` file created by `bentopy-render` will list the provided `itp` paths
-as `#include` directives.
+final system topology file (`top`) created by `bentopy-render` will list the
+provided molecule topology file (`itp`) paths as `#include` directives.
 
 Take care to match the names of the structures in the included `itp` files to
 the name of the relevant _segment_.
@@ -248,9 +250,22 @@ At least one compartment to define the space in which segments can be placed.
 
 A _compartment identifier_ is the name of a compartment.
 
-Compartments can be loaded from mask files (`npz`), defined analytically
+Compartments can be loaded from mask files, defined analytically
 through a number of different means, or be constructed as a combination of
 previously defined masks.
+
+### Loading compartments from a file
+
+Compartments can be loaded from mask files (`npz`).
+
+```
+<id> from <string>
+```
+
+These masks are represented by a boolean array. The size of the mask must be
+congruent with the `dimensions` and `resolutions` defined for this system.
+
+### Analytically defined compartments
 
 #### All
 
@@ -341,6 +356,12 @@ This is a very powerful technique for constructing sophisticated masks. Any
 previously defined masks can be combined, regardless of whether they were
 loaded from a mask file or defined analytically.
 
+#### Evaluation order
+
+The order in which the compartment combinations are evaluated is
+straightforward. Any compartment that is defined above, as a combination or
+otherwise, can be referenced by its _compartment id_.
+
 ## Segments
 
 Define a list of structures to place.
@@ -426,9 +447,13 @@ Stated more formally and with concrete syntax, an `<expr>` is one of
 
 - `<term>`,
 - `not <expr>` (negation),
-- `<expr> or <expr>` (union),
 - `<expr> and <expr>` (intersection), or
+- `<expr> or <expr>` (union),
 - `(<expr>)` (group).
+
+The `not` operator has the strongest binding power, followed by `and` and `or`.
+You can use parentheses to group expressions to strictly set their evaluation
+order.
 
 # Whitespace
 
@@ -439,7 +464,7 @@ follows.
 
 ```ini
 3lyz
-    :lyz
+    : lyz
     10mM
     from "long/structures/path/3lyz.pdb"
     in a, number, of, compartments
