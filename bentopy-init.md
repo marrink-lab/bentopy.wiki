@@ -105,7 +105,7 @@ file. This is very useful for troubleshooting issues during development, but
 can also serve to find problems with input files when using _bentopy_ to build
 systems.
 
-## Convert legacy `json` to `bent` files.
+## Convert legacy `json` to `bent` files
 
 During earlier stages of the development of _bentopy_, the input configuration
 was written in a json-based format. To make setting up _bentopy_ projects
