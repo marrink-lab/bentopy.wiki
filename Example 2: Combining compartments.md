@@ -41,7 +41,7 @@ bottom is combination ball and slab
 
 [ segments ]
 3lyz 3000 from "structures/3lyz.pdb" in upper
-1ubq 3000 from "structures/3lyz.pdb" in lower
+1ubq 3000 from "structures/1ubq.pdb" in lower
 ```
 
 The interesting bit takes place in the **compartments** section. We keep the
