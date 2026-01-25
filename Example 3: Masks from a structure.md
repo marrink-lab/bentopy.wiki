@@ -19,29 +19,30 @@ systems.
 
 ## Creating a mask of the vesicle's inside
 
-> TODO: This probably doesn't make sense at all. We probably need a dedicated
-> tutorial for _bentopy-mask_. Then again, I hate the state of it and I think
-> it should be overhauled completely. But hey, who finds the time when your
-> paper was simply _too good_ to be stuck in review for a couple more months.
->
-> Ugh.
+### Looking at the compartments
+
+If you want, you can create a visualization of the compartments by providing a
+path with the `-b` (or `--visualize-labels`) option. In this case, we are
+dealing with a rather simple system, but for more complex models this is very
+helpful. This will write a `gro` file with a bead at each voxel position. Each
+voxel bead is named according to its label and can be selected in, say, VMD
+with e.g., `name '-1'`.
+
+```console
+bentopy-mask structures/vesicle.gro -b labels.gro
+```
+
+### Writing the mask
 
 We want to create a space mask for the inside of our vesicle structure.
 Assuming that the vesicle membrane is without holes and is well-formed and
-equilibrated, we can use the `--autofill` option to find the innermost
+equilibrated, we can use the `autofill` instruction to find the innermost
 compartment. For our vesicle this is trivially its inside space.
 
 ```console
 mkdir masks
-bentopy-mask structures/vesicle.gro masks/inside.npz --autofill --no-interactive
+bentopy-mask structures/vesicle.gro -l autofill:masks/inside.npz
 ```
-
-With the `--no-interactive` flag, we explain that we do not need the
-interactive interface. This interface is very helpful for selecting
-compartments, viewing the containment graph, or writing out labelled structures
-that can be viewed in molecular visualization programs to determine what
-compartment to select. But, since the topology of this vesicle is quite
-straightforward, we were able to immediately jump to selecting the mask.
 
 Good, now we're set to create the input file.
 

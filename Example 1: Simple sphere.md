@@ -223,60 +223,19 @@ We can even add compensatory ions with the `--charge` flag.
 
 ```console
 bentopy-solvate -i 3lyz_sphere.gro -o 3lyz_sphere_solvated.gro -t topol.top \
-	-s NA:0.15M -s CL:0.15M --charge 16000 \
+	-s NA:0.15M -s CL:0.15M --charge auto \
 	--water-type tip3p
 ```
 
+
 By mentioning the topology in `topol.top`, _solvate_ will append the number of
 water residues and ions it placed. The `-s` flags indicate the water-residue
-substitutions to be made: add 0.15M NaCl. Finally, we specify that we want to
-place atomistic waters.
+substitutions to be made: add 0.15M NaCl. By passing `--charge auto`, _solvate_
+will automatically determine the total system charge according to the provided
+topology in `topol.top`. Finally, we specify that we want to place atomistic
+waters.
 
-<details>
-<summary>
-<h5>Where did that <code>--charge 16000</code> come from?</h5>
-
-An aside with a practical recommendation.
-</summary>
-
-In this case, we know we have placed 2000 3LYZ structures. Since each instance
-of the structure has a charge of +8, the total charge of the packed sphere is
-16000. We supplied that number as the charge to be compensated through ion
-placement. By default, _solvate_ compensates with NaCl.
-
-For more complex packed structures, you can rely on your simulation engine to
-count the charge for you. Gromacs, for instance, will note non-zero charges
-after `gmx grompp`ing. This value can be used for `--charge`.
-
-In fact, here is a nice way to parse a non-zero charge from the output of `gmx
-grompp` in a script.
-
-```sh
-# Prepare a system. Doesn't particularly matter what mdp file is used here.
-gmx grompp -f em.mdp -c 3lyz_sphere.gro -p topol.top \
-	-o /tmp/em.tpr 2>&1 | tee grompp.out
-
-# Learn what the total system charge is.
-charge=$(grep -oP 'System has non-zero total charge:\s\K[-]?d+' grompp.out)
-
-# Solvate the system.
-bentopy-solvate -i 3lyz_sphere.gro -o 3lyz_sphere_solvated.gro -t topol.top \
-	-s NA:0.15M -s CL:0.15M --charge $charge
-```
-
-Feels a bit hacky? Indeed. But, in many system setup and simulation protocols,
-it is not uncommon to `grompp` your system anyway. In order to compute the
-total system charge automatically (one could imagine a `--charge auto`
-option!), we would have to reliably parse all `itp`s from the **includes**
-section of the configuration input file and _their_ includes to finally relate
-those to the segment names and their placement counts. That's tricky and
-important to get right. Deferring that duty to the user who already calls, say,
-Gromacs in steps down the line is an acceptable expectation, in our opinion.
-
-Nevertheless, we really would love to add what will amount to automatic
-residual charge calculation. It just happens to be a low priority feature.
-</details>
-
-[gromacs-gro]: https://manual.gromacs.org/current/reference-manual/file-formats.html#gro
-[gromacs-top]: https://manual.gromacs.org/current/reference-manual/file-formats.html#top
-[gromacs-itp]: https://manual.gromacs.org/current/reference-manual/file-formats.html#itp
+In previous versions of _solvate_, you had to manually calculate the system
+charge or parse it from Gromacs logs. Now, _solvate_ handles this natively.
+When you specify `--charge auto`, the tool parses the included topologies to
+ensure perfect neutrality on a best-effort basis.
