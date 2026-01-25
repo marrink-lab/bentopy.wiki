@@ -130,25 +130,22 @@ highlight them by compartment membership, instead of their kind.
 > structure file before anything else, and then import the structure file with
 > the reset names, the names in memory will be those you provided first.
 
-<details>
-<summary>
-<h5>But what about the charges?</h5>
+### But what about the charges?
 
-The example above serves to show the <i>mask</i> subcommand, combining
+The example above serves to demonstrate the _mask_ subcommand, combining
 compartments in more sophisticated ways (space `within` some distance), and the
-use of <i>merge</i>. Ready to solvate and simulate. Done! Right?
-</summary>
+use of _merge_. Ready to solvate and simulate. Done! Right?
 
-I want to briefly mention a problem regarding the distribution of charge in the
-system as we built it. Frankly, I believe this topic deserves a much more
-detailed discussion with regard to best practices and limitations, but that
-would go beyond showing this tool. What I _will_ discuss is the nature of the
-problem that would arise if we naively solvate the present vesicle–ATP
+Not quite. I want to briefly mention a problem regarding the distribution of
+charge in the system as we built it. Frankly, I believe this topic deserves a
+much more detailed discussion with regard to best practices and limitations,
+but that would go beyond showing this tool. What I _will_ discuss is the nature
+of the problem that would arise if we naively solvate the present vesicle–ATP
 model, and how we can go about solving that problem using _bentopy_.
 
 A more sophisticated and convenient way of dealing with this problem in
 molecular modeling is an active area of research of ours. As will become clear,
-there could be great value in a space mask-aware notion of solvation and ion
+there could be great value in a space mask–aware notion of solvation and ion
 placement that can also incorporate spatially resolved topologies—topics we
 are working on.
 
@@ -156,7 +153,13 @@ are working on.
 
 When we place our many ATP molecules _within_ some membrane vesicle, we are
 creating a very heterogeneously distributed system. That may very well be our
-goal—in fact, it is here. However, 
+goal—in fact, it is here. However, this is often not the case for biomolecular
+simulations.
+
+If you ignore this and rely on a global solvation step to "fix" the charge
+later, you may end up with a neutral box overall, but a large, uncompensated
+electrostatic potential across your membrane. Unless that agrees with the
+system you are modeling, this can lead to artifacts.
 
 One approach to solving this problem of unequal charge distribution would be to
 associate each of the structures you are placing with bespoke counter-ions.
@@ -177,6 +180,18 @@ magnesium ions as ATP molecules placed.
 It is important to make sure that the requested number of placements can
 actually be fulfilled. A simple trial run would confirm this.
 
+> **Example**
+>
+> Here is a practical example of this technique applied for the system
+> discussed earlier. We want to place two magnesium ions for each ATP we place,
+> _in the same compartment_.
+>
+> ```ini
+> [ segments ]
+> ATP 100 from "structures/ATP.gro" in lining
+> MG  200 from "structures/MG.gro"  in lining
+> ```
+
 #### Considerations during solvation
 
 Substituting ions during solvation rather than first placing ions and
@@ -192,5 +207,13 @@ existing ions. Perhaps waters that are substituted for ions can lead to ions
 being practically stacked on top of each other. Still, this is usually
 manageable with double-precision energy minimizations and careful
 equilibration.
-</details>
 
+> [!NOTE]
+> Though _solvate_'s `--charge auto` feature is very convenient, it is for the
+> reason discussed here that it cannot always be applied. Currently, _solvate_
+> is not compartment-aware and will simply consider your entire system as one
+> homogenous soup. For many systems this is what you want, but not always.
+>
+> Still, when the main inhomogeneity is resolved as described in this
+> subsection, it may still be used for compensating the charge of structures
+> that are homogenously distributed within your box.
