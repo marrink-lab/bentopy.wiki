@@ -5,9 +5,6 @@ in `structures/vesicle.gro`. This structure contains a spherical lipid bilayer.
 Perhaps we want to perform a simulation on a system where that vesicle is
 lined, on the inside, with some metabolite, such as ATP.
 
-> TODO: Contrived. I think we should use something else than ATP. Just the
-> first thing that popped into my mind.
-
 We will to use the _mask_ subcommand to determine what the inside of the
 vesicle is, and to export a space mask that we call on in the input
 configuration. In the input file, we will further define a compartment that is
