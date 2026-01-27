@@ -136,11 +136,11 @@ visualization program of your preference.
 But beware! We just created big structure, and some programs may have a hard
 time keeping up.
 
+##### Rendering a smaller part of the complete structure
+
 <details>
 <summary>
-<h5>Rendering a smaller part of the complete structure</h5>
-
-Luckily, <i>bentopy-render</i> has some additional tricks up its sleeve to ease
+Luckily, _bentopy-render_ has some additional tricks up its sleeve to ease
 this load.
 </summary>
 
