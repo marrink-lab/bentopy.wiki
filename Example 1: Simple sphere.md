@@ -223,19 +223,19 @@ We can even add compensatory ions with the `--charge` flag.
 
 ```console
 bentopy-solvate -i 3lyz_sphere.gro -o 3lyz_sphere_solvated.gro -t topol.top \
-	-s NA:0.15M -s CL:0.15M --charge auto \
+	-s NA:0.15M -s CL:0.15M --charge neutral \
 	--water-type tip3p
 ```
 
 
 By mentioning the topology in `topol.top`, _solvate_ will append the number of
 water residues and ions it placed. The `-s` flags indicate the water-residue
-substitutions to be made: add 0.15M NaCl. By passing `--charge auto`, _solvate_
-will automatically determine the total system charge according to the provided
-topology in `topol.top`. Finally, we specify that we want to place atomistic
-waters.
+substitutions to be made: add 0.15M NaCl. By passing `--charge neutral`,
+_solvate_ will automatically determine the total system charge according to the
+provided topology in `topol.top`. Finally, we specify that we want to place
+atomistic waters.
 
 In previous versions of _solvate_, you had to manually calculate the system
 charge or parse it from Gromacs logs. Now, _solvate_ handles this natively.
-When you specify `--charge auto`, the tool parses the included topologies to
-ensure perfect neutrality on a best-effort basis.
+When you specify `--charge neutral`, the tool parses the included topologies to
+ensure the total system charge is zero.

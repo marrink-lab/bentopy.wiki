@@ -206,10 +206,11 @@ manageable with double-precision energy minimizations and careful
 equilibration.
 
 > [!NOTE]
-> Though _solvate_'s `--charge auto` feature is very convenient, it is for the
-> reason discussed here that it cannot always be applied. Currently, _solvate_
-> is not compartment-aware and will simply consider your entire system as one
-> homogenous soup. For many systems this is what you want, but not always.
+> Though _solvate_'s `--charge neutral` feature is very convenient, it is for
+> the reason discussed here that it cannot always be applied. Currently,
+> _solvate_ is not compartment-aware and will simply consider your entire
+> system as one homogenous soup. For many systems this is what you want, but
+> not always.
 >
 > Still, when the main inhomogeneity is resolved as described in this
 > subsection, it may still be used for compensating the charge of structures
