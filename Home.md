@@ -1,3 +1,5 @@
+[[https://github.com/marrink-lab/bentopy/blob/main/figures/logo_header.png|alt=octocat]]
+
 Build packed models for molecular dynamics simulations, from simple and small
 boxes to complex and large mesoscale models.
 
