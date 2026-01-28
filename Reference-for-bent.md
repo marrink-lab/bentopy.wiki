@@ -2,9 +2,6 @@ Packing configurations are expressed as `bent` files. This is an
 informal but detailed reference document about the `bent` syntax and available
 options.
 
-> This is the first draft of this document. It may contain some mistakes and
-> inconsistencies. Please report them!
-
 If you are interested in seeing an [annotated example `bent` file][example],
 you can create it using:
 
