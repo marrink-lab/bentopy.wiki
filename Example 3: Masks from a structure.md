@@ -68,9 +68,10 @@ resolution 0.5
 inside from "masks/inside.npz"
 # Now, we invert that mask. This gives us the volume of the membrane and
 # everything outside it.
-not-inside as combination not inside
+outside as combination not inside
 # Finally, we can select the space within some distance of the outside.
-lining within 10.0 of not-inside
+close-to-outside within 10.0 of outside
+lining combines close-to-outside and inside
 
 [ segments ]
 ATP 100 from "structures/ATP.gro" in lining
