@@ -3,7 +3,7 @@ informal but detailed reference document about the `bent` syntax and available
 options.
 
 If you are interested in seeing an [annotated example `bent` file][example],
-you can create it using [[`bentopy-init`|bentopy init]].
+you can create it using [[bentopy-init|bentopy init]].
 
 ```shell
 bentopy-init example -o example.bent
