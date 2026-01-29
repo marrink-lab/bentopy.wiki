@@ -223,6 +223,7 @@ At least one compartment to define the space in which segments can be placed.
 <id> as sphere at <place> with radius <number>
 <id> as sphere at <place> with diameter <number>
 <id> as cuboid from <place> to <place>
+<id> around <number> of <id>
 <id> within <number> of <id>
 <id> where <limits-expression>
 # Combine defined compartments.
@@ -288,26 +289,37 @@ The start and end points are given as [_places_](#place).
 <id> as cuboid from <place> to <place>
 ```
 
+#### Around
+
+A compartment with available space some distance around some other compartment.
+
+This allows the creation of proximity-based compartments, enabling the
+placement of structures distance around something else. A frequent application
+is placing proteins or metabolites close to a membrane structure.
+
+```
+<id> around <number> of <id>
+```
+
+The _around_ rule **excludes** the referenced compartment. To include that
+compartment, used the [_within_](#within) keword.
+
 #### Within
 
 A compartment with available space within some distance to some other
 compartment.
 
-This allows the creation of proximity-based compartments, enabling the placement of structures within some distance of something else. A frequent application is placing proteins or metabolites close to a membrane structure.
+Like _around_, this allows the creation of proximity-based compartments,
+enabling the placement of structures within some distance of something else. A
+frequent application is placing proteins or metabolites in and within some
+distance of another compartment.
 
 ```
 <id> within <number> of <id>
 ```
 
-The _within_ rule **includes** the referenced compartment. To exclude that
-compartment, create another compartment through a [_compartment
-combination_](#compartment-combinations). For example:
-
-```
-membrane from "masks/membrane.npz"
-membrane-neighborhood within 10 of membrane
-close-to-membrane combines membrane-neighborhood and not membrane
-```
+The _within_ rule **includes** the referenced compartment. To include that
+compartment, used the [_around_](#around) keword.
 
 #### Where
 

@@ -8,7 +8,7 @@ lined, on the inside, with some metabolite, such as ATP.
 We will to use the _mask_ subcommand to determine what the inside of the
 vesicle is, and to export a space mask that we call on in the input
 configuration. In the input file, we will further define a compartment that is
-based on that inside compartment of the space within some distance of the inner
+based on that inside compartment of the space some distance around the inner
 membrane boundary. We then pack the system according to that configuration,
 render it to a structure, and merge that structure with the vesicle. Finally,
 we go into a brief excursion about managing charges in compartmentalized
@@ -69,9 +69,8 @@ inside from "masks/inside.npz"
 # Now, we invert that mask. This gives us the volume of the membrane and
 # everything outside it.
 outside as combination not inside
-# Finally, we can select the space within some distance of the outside.
-close-to-outside within 10.0 of outside
-lining combines close-to-outside and inside
+# Finally, we can select the space some distance around the outside.
+lining around 10.0 of outside
 
 [ segments ]
 ATP 100 from "structures/ATP.gro" in lining
@@ -131,7 +130,7 @@ highlight them by compartment membership, instead of their kind.
 ### But what about the charges?
 
 The example above serves to demonstrate the _mask_ subcommand, combining
-compartments in more sophisticated ways (space `within` some distance), and the
+compartments in more sophisticated ways (space `around` some distance), and the
 use of _merge_. Ready to solvate and simulate. Done! Right?
 
 Not quite. This model is a good example of a non-trivial charge differential
