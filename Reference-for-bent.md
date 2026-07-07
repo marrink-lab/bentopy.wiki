@@ -389,6 +389,12 @@ that segment as the tag name.
 A tag may be truncated when written to a structure file. For example, residue
 names in `gro` can be at most 5 characters wide.
 
+> [!NOTE]
+> If the _name_ or _tag_ of a segment is unintentionally interpreted as a
+> concentration (e.g., the name `10M`), you can format the identifier as a
+> string (`"10M"`). This is uncommon, but this is good to know in case you run
+> into this.
+
 ### Quantity
 
 A _quantity_ is either desired copy number (`<integer>`) or a molar concentration (`<number><molar-unit>`). The _molar unit_ can be one of
